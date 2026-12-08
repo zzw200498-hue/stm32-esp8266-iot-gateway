@@ -304,7 +304,7 @@ PDF 版：[docs/schematic-lceda.pdf](docs/schematic-lceda.pdf)
 - **布线核心特性**：
   - **45° 倒角规整走线**：消除直角反射，全板大面积顶层/底层接地覆铜（GND Flood）；
   - **动力立体分层**：电机线 MOTOR_A（顶层 25mil 红线）与 MOTOR_B（底层 25mil 蓝线）空间绝缘，彻底消除交叉短路；
-  - **主电源树加粗与就地滤波**：5V 动力线 25mil 加粗，经 100µF 直插铝电解电容（C1）就地去耦滤波后分路供电；
+  - **主电源树加粗与就地滤波**：5V 动力线 25mil 加粗，经 470µF 直插铝电解电容（C1）就地去耦滤波后分路供电；
   - **独立双路 3.3V 隔离**：ESP8266 专享独立 AMS1117-3.3V（U8），与主控逻辑电源严格隔离，杜绝射频发射瞬间掉电重启；
   - **OLED 边缘化布局**：屏幕移至右边缘，最大化释放板内核心走线空间。
 
@@ -312,11 +312,23 @@ PDF 版：[docs/schematic-lceda.pdf](docs/schematic-lceda.pdf)
 
 ### 4. 实物原型
 
-![实物原型](docs/hardware-prototype.jpg)
+**第一阶段：面包板 + 飞线**（2026-10，功能先跑通，线多得离谱）
+
+![面包板原型](docs/hardware-prototype.jpg)
+
+**第二阶段：打样 + 焊接 + 插满模块的实机**（2026-12）
+
+![组装完成的 PCBA](docs/hardware-pcb-assembled.jpg)
+
+同一套模块，从面包板挪到定制底板上：40P 卡座插 Blue Pill，两颗 TB6612 在左侧，
+DHT11 在顶部，J3 接 5V 电源，OLED 在底部实时显示
+`Temp 28.7℃ / Humi 90.0% / Fan LOW`。
 
 ### 5. 最终运行效果
 
 ![运行成功](docs/success-run.png)
+
+实机运行录像：[▶ `docs/demo-run.mp4`](docs/demo-run.mp4)（700 KB，手机上可直接看）
 
 ---
 
@@ -328,8 +340,8 @@ PDF 版：[docs/schematic-lceda.pdf](docs/schematic-lceda.pdf)
 ├── System/             延时、定时器
 ├── Start/  Library/    启动文件 + 标准外设库 V3.5
 ├── cmake/  .vscode/    GCC 工具链配置 + VSCode 一键构建/烧录/调试
-├── Hardware_PCB/       定制 PCB 设计工程（立创EDA专业版 .epro2 源码包、BOM清单、布线图）
-├── docs/               原理图（简易版/立创EDA版）、接线图、实物图、运行截图
+├── Hardware_PCB/       定制 PCB 设计工程（立创EDA .epro2 源码包、原理图 PDF、BOM、布线图）
+├── docs/               原理图（简易版/立创EDA版）、接线图、面包板与实机照片、运行截图、实机录像
 └── server/             Linux 服务端（epoll + 生产者消费者 + SQLite + HTTP）
     ├── include/  src/  各模块头文件与实现
     ├── main.c          组装：启动各线程 + 信号处理
