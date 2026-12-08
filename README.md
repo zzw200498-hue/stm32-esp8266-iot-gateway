@@ -282,13 +282,18 @@ make
 
 ![简易原理图](docs/breadboard-wiring.svg)
 
-### 2. 立创 EDA 正式原理图
+### 2. 立创 EDA 正式原理图（V1.1，2026-11-27 更新）
 
-在简易版基础上补全了 MCU 电源引脚（VDDA/VBAT/NRST/BOOT0）、ESP 的 EN/RST/IO0/IO2 上拉、第二路 AMS1117 稳压（ESP 独立供电）、TB6612 的 PGND 处理，并经过多轮自查修正（STBY 悬空、PGND 隔离、电机输出接错引脚等）：
+一张 A4 按模块分成五块画：主控 MCU、通信接口（ESP-01S + CH340）、双路降压电源与滤波、
+温湿度采集与显示、电机驱动 TB6612。板上器件全部是 2.54 排针/排母插座，没有贴片。
 
-![立创EDA原理图](docs/schematic-lceda.svg)
+要点：**J3（XH2.54-2P）是整板 5V 电源输入**，一路进 STM32 开发板、一路进 CH340、
+一路进 TB6612 的 VM；两路降压分别产出 `+3.3V`（OLED / DHT11 / TB6612 逻辑）
+和 `+3.3V_ESP`（ESP-01S 专用，避免 WiFi 发射时把屏拉花）。
 
-PDF 版：[docs/schematic-lceda.pdf](docs/schematic-lceda.pdf)
+![立创EDA原理图 V1.1](docs/schematic-lceda.svg)
+
+PDF 版（A4，可直接打印评审）：[docs/schematic-lceda.pdf](docs/schematic-lceda.pdf)
 
 ### 3. 定制化 PCB 设计（立创EDA专业版）
 
@@ -305,7 +310,7 @@ PDF 版：[docs/schematic-lceda.pdf](docs/schematic-lceda.pdf)
   - **45° 倒角规整走线**：消除直角反射，全板大面积顶层/底层接地覆铜（GND Flood）；
   - **动力立体分层**：电机线 MOTOR_A（顶层 25mil 红线）与 MOTOR_B（底层 25mil 蓝线）空间绝缘，彻底消除交叉短路；
   - **主电源树加粗与就地滤波**：5V 动力线 25mil 加粗，经 470µF 直插铝电解电容（C1）就地去耦滤波后分路供电；
-  - **独立双路 3.3V 隔离**：ESP8266 专享独立 AMS1117-3.3V（U8），与主控逻辑电源严格隔离，杜绝射频发射瞬间掉电重启；
+  - **独立双路 3.3V 隔离**：ESP8266 专享独立降压（U8），与主控逻辑电源严格隔离，杜绝射频发射瞬间掉电重启；
   - **OLED 边缘化布局**：屏幕移至右边缘，最大化释放板内核心走线空间。
 
 ![PCB 布线全貌](Hardware_PCB/pcb_layout_routed.png)

@@ -41,8 +41,8 @@
 <text x="557" y="344" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#854F0B">独立一路 + 100µF</text>
 
 <rect x="45" y="345" width="155" height="44" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
-<text x="122" y="363" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#633806">6V 电池盒</text>
-<text x="122" y="379" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#854F0B">→ TB6612 VM</text>
+<text x="122" y="363" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#633806">5V 电源输入</text>
+<text x="122" y="379" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#854F0B">J3 → VM · CH340 · MCU</text>
 
 <path d="M200 180 H250" fill="none" stroke="#5F5E5A" stroke-width="1"/>
 <text x="225" y="172" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5F5E5A">PA1</text>
@@ -66,15 +66,15 @@
 
 <rect x="45" y="415" width="155" height="40" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
 <text x="122" y="428" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#633806">5V 轨</text>
-<text x="122" y="444" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#854F0B">CH340 · 电机</text>
+<text x="122" y="444" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#854F0B">MCU · CH340 · VM</text>
 
 <rect x="240" y="415" width="200" height="40" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
 <text x="340" y="428" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#633806">3.3V 轨</text>
-<text x="340" y="444" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#854F0B">MCU · OLED · DHT11</text>
+<text x="340" y="444" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#854F0B">OLED · DHT11 · 驱动逻辑</text>
 
 <rect x="480" y="415" width="155" height="40" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
 <text x="557" y="428" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#633806">GND</text>
 <text x="557" y="444" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#854F0B">所有模块共地</text>
 
-<text x="40" y="472" font-family="sans-serif" font-size="12" fill="#5F5E5A">要点：电机 VM 与 ESP 各自独立供电，别从 3.3V 轨取电；三条轨道的 GND 必须连在一起</text>
+<text x="40" y="472" font-family="sans-serif" font-size="12" fill="#5F5E5A">要点：MCU 的 3.3V 由开发板自己稳，板上 3.3V 只喂外围；ESP 独占一路；三条轨 GND 必须共地</text>
 </svg>
